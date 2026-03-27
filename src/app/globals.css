@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0b1020;
-  --foreground: #ecf2ff;
-  --muted: #9aa8c7;
-  --surface: #10172b;
-  --surface-border: #1d2948;
-  --accent: #39c3d6;
+  --background: #050505;
+  --foreground: #f5e7c2;
+  --muted: #c5ab6d;
+  --surface: #11100b;
+  --surface-border: #6f5a2b;
+  --accent: #d4af37;
 }
 
 @theme inline {
@@ -22,12 +22,12 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0b1020;
-    --foreground: #ecf2ff;
-    --muted: #9aa8c7;
-    --surface: #10172b;
-    --surface-border: #1d2948;
-    --accent: #39c3d6;
+    --background: #050505;
+    --foreground: #f5e7c2;
+    --muted: #c5ab6d;
+    --surface: #11100b;
+    --surface-border: #6f5a2b;
+    --accent: #d4af37;
   }
 }
 
@@ -50,7 +50,7 @@ body {
 
 .surface-card {
   border: 1px solid var(--surface-border);
-  background: linear-gradient(180deg, rgba(16, 23, 43, 0.94), rgba(16, 23, 43, 0.84));
+  background: linear-gradient(180deg, rgba(23, 19, 10, 0.94), rgba(10, 9, 6, 0.9));
 }
 
 .anchor-target {

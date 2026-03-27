@@ -13,7 +13,10 @@ const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Himesh Raj | AI/ML & Backend Systems Engineer",
     template: "%s | Himesh Raj",
@@ -40,14 +43,23 @@ export const metadata: Metadata = {
     description:
       "Computer Science Major specializing in Spring Boot, RAG Pipelines, and Distributed Architecture.",
     type: "website",
-    url: "/",
+    url: siteUrl,
     siteName: "engineering-portfolio-himesh",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Himesh Raj engineering portfolio overview",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Himesh Raj | AI/ML & Backend Systems Engineer",
     description:
       "Portfolio focused on system design, architecture, and high-performance backend platforms.",
+    images: ["/twitter-image"],
   },
 };
 
