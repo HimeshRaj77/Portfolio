@@ -3,6 +3,7 @@
 import { memo, useEffect, useId, useRef, useState } from "react";
 
 type MermaidDiagramTheme = "site" | "default";
+type ColorTheme = "dark" | "light";
 
 type MermaidProps = {
   chart: string;
@@ -13,9 +14,9 @@ type MermaidProps = {
 };
 
 let isMermaidInitialized = false;
-let mermaidConfigKey: MermaidDiagramTheme | null = null;
+let mermaidConfigKey: string | null = null;
 
-function getMermaidConfig(diagramTheme: MermaidDiagramTheme) {
+function getMermaidConfig(diagramTheme: MermaidDiagramTheme, colorTheme: ColorTheme) {
   if (diagramTheme === "default") {
     return {
       startOnLoad: false,
@@ -24,22 +25,24 @@ function getMermaidConfig(diagramTheme: MermaidDiagramTheme) {
     };
   }
 
+  const isLight = colorTheme === "light";
+
   return {
     startOnLoad: false,
     theme: "base" as const,
     securityLevel: "loose" as const,
     fontFamily: "Space Grotesk, sans-serif",
     themeVariables: {
-      primaryColor: "#11100b",
-      primaryTextColor: "#f5e7c2",
-      primaryBorderColor: "#6f5a2b",
-      lineColor: "#d4af37",
-      secondaryColor: "#050505",
-      tertiaryColor: "#1a160c",
-      background: "#050505",
-      mainBkg: "#11100b",
-      textColor: "#f5e7c2",
-      edgeLabelBackground: "#11100b",
+      primaryColor: isLight ? "#fff6e2" : "#11100b",
+      primaryTextColor: isLight ? "#2f2308" : "#f5e7c2",
+      primaryBorderColor: isLight ? "#d6bb75" : "#6f5a2b",
+      lineColor: isLight ? "#b88a1a" : "#d4af37",
+      secondaryColor: isLight ? "#fffdf7" : "#050505",
+      tertiaryColor: isLight ? "#fff2d1" : "#1a160c",
+      background: isLight ? "#fffdf7" : "#050505",
+      mainBkg: isLight ? "#fff6e2" : "#11100b",
+      textColor: isLight ? "#2f2308" : "#f5e7c2",
+      edgeLabelBackground: isLight ? "#fff6e2" : "#11100b",
     },
   };
 }
@@ -54,7 +57,24 @@ function MermaidComponent({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [isVisible, setIsVisible] = useState(!lazy);
   const [hasError, setHasError] = useState(false);
+  const [colorTheme, setColorTheme] = useState<ColorTheme>("dark");
   const instanceId = useId();
+
+  useEffect(() => {
+    const root = document.documentElement;
+
+    const readTheme = () => {
+      const activeTheme = root.dataset.theme === "light" ? "light" : "dark";
+      setColorTheme(activeTheme);
+    };
+
+    readTheme();
+
+    const observer = new MutationObserver(readTheme);
+    observer.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!lazy || isVisible || !containerRef.current) {
@@ -89,10 +109,11 @@ function MermaidComponent({
         const mermaidModule = await import("mermaid");
         const mermaid = mermaidModule.default;
 
-        if (!isMermaidInitialized || mermaidConfigKey !== diagramTheme) {
-          mermaid.initialize(getMermaidConfig(diagramTheme));
+        const configKey = `${diagramTheme}-${colorTheme}`;
+        if (!isMermaidInitialized || mermaidConfigKey !== configKey) {
+          mermaid.initialize(getMermaidConfig(diagramTheme, colorTheme));
           isMermaidInitialized = true;
-          mermaidConfigKey = diagramTheme;
+          mermaidConfigKey = configKey;
         }
 
         containerRef.current.innerHTML = '<pre class="mermaid"></pre>';
@@ -125,7 +146,7 @@ function MermaidComponent({
     return () => {
       isCancelled = true;
     };
-  }, [chart, isVisible, lazy, instanceId, diagramTheme]);
+  }, [chart, isVisible, lazy, instanceId, diagramTheme, colorTheme]);
 
   return (
     <div className={className}>

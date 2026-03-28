@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { ThemeToggle } from "./theme-toggle";
+
 type NavbarProps = {
   items: string[];
 };
@@ -26,6 +28,9 @@ export function Navbar({ items }: NavbarProps) {
               </a>
             </li>
           ))}
+          <li>
+            <ThemeToggle />
+          </li>
         </ul>
       </nav>
     </header>

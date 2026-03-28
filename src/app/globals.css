@@ -1,12 +1,22 @@
 @import "tailwindcss";
 
-:root {
+:root,
+:root[data-theme="dark"] {
   --background: #050505;
   --foreground: #f5e7c2;
   --muted: #c5ab6d;
   --surface: #11100b;
   --surface-border: #6f5a2b;
   --accent: #d4af37;
+}
+
+:root[data-theme="light"] {
+  --background: #fffdf7;
+  --foreground: #2f2308;
+  --muted: #8e712d;
+  --surface: #fff6e2;
+  --surface-border: #d6bb75;
+  --accent: #b88a1a;
 }
 
 @theme inline {
@@ -20,22 +30,12 @@
   --font-mono: var(--font-ibm-plex-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #050505;
-    --foreground: #f5e7c2;
-    --muted: #c5ab6d;
-    --surface: #11100b;
-    --surface-border: #6f5a2b;
-    --accent: #d4af37;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-space-grotesk), sans-serif;
   text-rendering: optimizeLegibility;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
 ::selection {
@@ -51,6 +51,10 @@ body {
 .surface-card {
   border: 1px solid var(--surface-border);
   background: linear-gradient(180deg, rgba(23, 19, 10, 0.94), rgba(10, 9, 6, 0.9));
+}
+
+:root[data-theme="light"] .surface-card {
+  background: linear-gradient(180deg, rgba(255, 249, 236, 0.96), rgba(255, 243, 217, 0.92));
 }
 
 .anchor-target {
