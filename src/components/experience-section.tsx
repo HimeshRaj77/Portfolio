@@ -27,7 +27,6 @@ export function ExperienceSection({ experience }: ExperienceSectionProps) {
                 <article key={project.name} className="ledger-row px-1 py-7 md:px-3">
                   <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-8">
                     <div className="flex flex-col gap-2 lg:col-span-3">
-                      <span className="ledger-label text-[10px] uppercase text-accent">{`SYS_PRD // 0${index + 1}`}</span>
                       <h4 className="typo-title text-lg font-medium text-foreground md:text-xl">{project.name}</h4>
                       <span className="ledger-label text-[10px] uppercase text-tertiary">Status: {project.status}</span>
                     </div>

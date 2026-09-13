@@ -28,13 +28,6 @@ export function Navbar({ items, resumeLink, githubLink, linkedin, sectionBasePat
           <Link href="/" className="section-title text-[11px] uppercase tracking-[0.14em] text-foreground transition-colors hover:text-accent">
             Himesh Raj
           </Link>
-          <span className="hidden text-xs text-surface-border xl:inline" aria-hidden="true">
-            /
-          </span>
-          <span className="hidden items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-tertiary xl:flex">
-            <span className="status-dot" aria-hidden="true" />
-            Systems nominal
-          </span>
         </div>
 
         <ul className="typo-meta flex min-w-0 flex-1 items-center justify-end gap-3 overflow-x-auto text-[10px] uppercase whitespace-nowrap text-muted md:gap-5 md:text-xs" aria-label="Section navigation">

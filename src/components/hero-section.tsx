@@ -9,18 +9,6 @@ type HeroSectionProps = {
 export function HeroSection({ content }: HeroSectionProps) {
   return (
     <section className="anchor-target flex flex-col gap-8 border-b border-surface-border pb-12 md:gap-12 md:pb-16" aria-labelledby="hero-title">
-      <div className="status-line flex flex-wrap items-center justify-between gap-3 border-b border-surface-border/70 pb-3 text-[10px] uppercase text-muted md:text-xs">
-        <div className="flex items-center gap-2">
-          <span className="status-dot" aria-hidden="true" />
-          <span className="text-accent">SYS_STATE // NOMINAL</span>
-          <span className="hidden text-surface-border sm:inline" aria-hidden="true">
-            /
-          </span>
-          <span className="hidden sm:inline">LOC: INDORE, IN</span>
-        </div>
-        <span className="text-tertiary">STATUS: OPEN FOR IMPACT · EXP. 2027</span>
-      </div>
-
       <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-8">
           <p className="section-kicker mb-5 text-[10px] uppercase text-accent md:text-xs">00 // Engineer Dossier</p>

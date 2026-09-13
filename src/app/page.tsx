@@ -53,10 +53,9 @@ export default function Home() {
       <footer className="relative z-10 border-t border-surface-border/70 bg-surface/60">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-3 px-5 py-8 md:flex-row md:items-center md:justify-between md:px-8 lg:px-12">
           <div className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-muted">
-            <p><span className="text-accent">CORE_RT:</span> Portfolio // Indore, IN</p>
+            <p>Indore, IN</p>
             <p className="mt-1">© 2026 Himesh Raj. Distributed architecture &amp; ML infrastructure.</p>
           </div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-tertiary">Status: Open for impact</p>
         </div>
       </footer>
     </div>

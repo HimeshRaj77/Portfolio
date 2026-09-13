@@ -20,7 +20,6 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
             <article key={project.slug} className="ledger-row px-1 py-8 md:px-3 md:py-10" role="listitem">
               <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
                 <div className="flex flex-col gap-3 lg:col-span-4">
-                  <span className="ledger-label text-[10px] uppercase text-muted">Research_Sys // 00{index + 1}</span>
                   <h3 className="typo-title text-2xl font-medium text-foreground md:text-3xl">{project.project_title}</h3>
                   <p className="typo-body text-sm leading-relaxed text-muted">{project.problem_statement}</p>
                   <ul className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[10px] uppercase leading-relaxed text-accent" aria-label={`${project.project_title} tech stack`}>
