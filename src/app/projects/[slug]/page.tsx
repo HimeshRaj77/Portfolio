@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Mermaid } from "@/components/Mermaid";
+import { Navbar } from "@/components/navbar";
 import { getProjectDiagrams } from "@/data/diagrams";
 import { getProjectBySlug, portfolioContent } from "@/data/portfolio";
 import { normalizeExternalUrl } from "@/lib/links";
@@ -67,33 +68,42 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const diagrams = getProjectDiagrams(project.slug);
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-5 pb-16 pt-10 md:px-8 md:pt-14">
-      <div className="mb-8 flex items-center justify-between gap-3 border-b border-surface-border pb-4">
-        <p className="section-title text-xs uppercase text-muted">Project Case Study</p>
-        <Link href="/#projects" className="text-xs text-accent hover:underline focus-visible:underline">
-          Back to Projects
-        </Link>
-      </div>
+    <div className="site-shell min-h-screen bg-background text-foreground">
+      <div className="ambient-field" aria-hidden="true" />
+      <Navbar
+        items={portfolioContent.navItems}
+        resumeLink={portfolioContent.hero.resume_link}
+        githubLink={portfolioContent.github.github_profile_link}
+        linkedin={portfolioContent.contact.linkedin}
+        sectionBasePath="/"
+      />
+      <main className="relative z-10 mx-auto w-full max-w-5xl px-5 pb-20 pt-28 md:px-8 md:pb-28">
+        <div className="mb-10 flex items-center justify-between gap-3 border-b border-surface-border/70 pb-4">
+          <p className="section-kicker text-[10px] uppercase text-accent md:text-xs">Project Case Study</p>
+          <Link href="/#projects" className="font-mono text-[10px] uppercase tracking-[0.08em] text-accent transition-colors hover:text-foreground focus-visible:text-foreground">
+            [ ← Back to Projects ]
+          </Link>
+        </div>
 
-      <h1 className="typo-display text-3xl text-foreground md:text-4xl">{project.project_title}</h1>
-      <p className="typo-body mt-4 text-sm leading-relaxed text-muted md:text-base">{project.problem_statement}</p>
+        <h1 className="typo-display text-4xl font-medium uppercase text-foreground md:text-6xl">{project.project_title}</h1>
+        <p className="typo-body mt-5 max-w-3xl text-base leading-relaxed text-muted md:text-lg">{project.problem_statement}</p>
 
-      <section className="mt-8 rounded-md border border-surface-border bg-surface p-5" aria-labelledby="architecture-heading">
-        <h2 id="architecture-heading" className="section-title text-xs uppercase text-foreground">
+      <section className="surface-panel mt-10 p-5 md:p-6" aria-labelledby="architecture-heading">
+        <h2 id="architecture-heading" className="section-kicker text-[10px] uppercase text-accent md:text-xs">
           Architecture
         </h2>
-        <p className="typo-body mt-3 text-sm leading-relaxed text-muted md:text-base">{project.architecture_description}</p>
+        <p className="typo-body mt-4 text-sm leading-relaxed text-foreground md:text-base">{project.architecture_description}</p>
       </section>
 
       {diagrams.length > 0 ? (
-        <section className="mt-5 rounded-md border border-surface-border bg-surface p-5" aria-labelledby="diagram-heading">
-          <h2 id="diagram-heading" className="section-title text-xs uppercase text-foreground">
+        <section className="surface-panel mt-5 p-5 md:p-6" aria-labelledby="diagram-heading">
+          <h2 id="diagram-heading" className="section-kicker text-[10px] uppercase text-accent md:text-xs">
             System Diagrams
           </h2>
           <div className="mt-4 grid grid-cols-1 gap-4">
             {diagrams.map((diagram) => (
-              <article key={diagram.title} className="rounded border border-surface-border p-3">
-                <h3 className="typo-meta text-xs uppercase text-muted">{diagram.title}</h3>
+              <article key={diagram.title} className="border-t border-surface-border/50 pt-4 first:border-t-0 first:pt-0">
+                <h3 className="typo-meta text-[10px] uppercase text-muted">{diagram.title}</h3>
                 <div className="mt-3">
                   <Mermaid chart={diagram.chart} ariaLabel={`${project.project_title} ${diagram.title}`} diagramTheme="site" />
                 </div>
@@ -103,28 +113,26 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </section>
       ) : null}
 
-      <section className="mt-5 rounded-md border border-surface-border bg-surface p-5" aria-labelledby="tech-stack-heading">
-        <h2 id="tech-stack-heading" className="section-title text-xs uppercase text-foreground">
+      <section className="surface-panel mt-5 p-5 md:p-6" aria-labelledby="tech-stack-heading">
+        <h2 id="tech-stack-heading" className="section-kicker text-[10px] uppercase text-accent md:text-xs">
           Tech Stack
         </h2>
-        <ul className="mt-3 flex flex-wrap gap-2" aria-label={`${project.project_title} tech stack`}>
+        <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 font-mono text-xs uppercase text-muted" aria-label={`${project.project_title} tech stack`}>
           {project.tech_stack.map((tech) => (
-            <li key={tech} className="typo-meta rounded border border-surface-border px-2 py-1 text-xs text-muted">
-              {tech}
-            </li>
+            <li key={tech}>{`// ${tech}`}</li>
           ))}
         </ul>
       </section>
 
-      <section className="mt-5 rounded-md border border-accent/30 bg-accent/10 p-5" aria-labelledby="outcomes-heading">
-        <h2 id="outcomes-heading" className="section-title text-xs uppercase text-foreground">
+      <section className="mt-5 border-y border-accent/35 bg-accent/8 p-5 md:p-6" aria-labelledby="outcomes-heading">
+        <h2 id="outcomes-heading" className="section-kicker text-[10px] uppercase text-accent md:text-xs">
           Outcomes
         </h2>
-        <p className="typo-body mt-3 text-sm leading-relaxed text-foreground md:text-base">{project.outcomes}</p>
+        <p className="typo-body mt-4 text-sm leading-relaxed text-foreground md:text-base">{project.outcomes}</p>
       </section>
 
-      <section className="mt-5 rounded-md border border-surface-border bg-surface p-5" aria-labelledby="code-heading">
-        <h2 id="code-heading" className="section-title text-xs uppercase text-foreground">
+      <section className="surface-panel mt-5 p-5 md:p-6" aria-labelledby="code-heading">
+        <h2 id="code-heading" className="section-kicker text-[10px] uppercase text-accent md:text-xs">
           Source Code
         </h2>
         {hasRepo ? (
@@ -132,14 +140,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             href={normalizeExternalUrl(project.github_link)}
             target="_blank"
             rel="noreferrer"
-            className="typo-title mt-3 inline-block text-sm text-accent hover:underline focus-visible:underline"
+            className="mt-4 inline-block font-mono text-xs uppercase tracking-[0.08em] text-accent transition-colors hover:text-foreground focus-visible:text-foreground"
           >
-            {project.github_link}
+            [ View Repository ↗ ]
           </a>
         ) : (
-          <p className="typo-body mt-3 text-sm text-muted">Pending</p>
+          <p className="typo-body mt-4 font-mono text-xs uppercase text-muted">Source restricted</p>
         )}
       </section>
-    </main>
+      </main>
+    </div>
   );
 }

@@ -2,21 +2,29 @@
 
 :root,
 :root[data-theme="dark"] {
-  --background: #050505;
-  --foreground: #f5e7c2;
-  --muted: #c5ab6d;
-  --surface: #11100b;
-  --surface-border: #6f5a2b;
-  --accent: #d4af37;
+  --background: oklch(0.17 0.02 250);
+  --foreground: oklch(0.93 0.02 235);
+  --muted: oklch(0.74 0.035 235);
+  --surface: oklch(0.2 0.025 250);
+  --surface-strong: oklch(0.24 0.03 245);
+  --surface-border: oklch(0.39 0.04 235);
+  --accent: oklch(0.88 0.13 200);
+  --accent-strong: oklch(0.76 0.16 195);
+  --tertiary: oklch(0.84 0.17 155);
+  --grid: oklch(0.31 0.04 240);
 }
 
 :root[data-theme="light"] {
-  --background: #fffdf7;
-  --foreground: #2f2308;
-  --muted: #8e712d;
-  --surface: #fff6e2;
-  --surface-border: #d6bb75;
-  --accent: #b88a1a;
+  --background: oklch(0.98 0.004 250);
+  --foreground: oklch(0.23 0.025 250);
+  --muted: oklch(0.46 0.035 245);
+  --surface: oklch(0.95 0.012 245);
+  --surface-strong: oklch(0.92 0.018 240);
+  --surface-border: oklch(0.75 0.04 235);
+  --accent: oklch(0.49 0.16 195);
+  --accent-strong: oklch(0.4 0.15 195);
+  --tertiary: oklch(0.41 0.14 155);
+  --grid: oklch(0.84 0.025 240);
 }
 
 @theme inline {
@@ -24,13 +32,22 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
   --color-surface-border: var(--surface-border);
   --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-tertiary: var(--tertiary);
   --font-sans: var(--font-space-grotesk);
   --font-mono: var(--font-ibm-plex-mono);
 }
 
+html {
+  background: var(--background);
+  scroll-behavior: smooth;
+}
+
 body {
+  min-width: 320px;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-space-grotesk), sans-serif;
@@ -38,25 +55,182 @@ body {
   transition: background-color 220ms ease, color 220ms ease;
 }
 
+a {
+  text-underline-offset: 0.22em;
+}
+
 ::selection {
-  background: color-mix(in oklab, var(--accent) 45%, transparent);
+  background: color-mix(in oklab, var(--accent) 35%, transparent);
   color: var(--foreground);
 }
 
-.section-title {
+.site-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.ambient-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.48;
+}
+
+.ambient-field::before {
+  position: absolute;
+  inset: -24%;
+  background:
+    radial-gradient(circle at 16% 12%, color-mix(in oklab, var(--accent) 12%, transparent), transparent 31%),
+    radial-gradient(circle at 84% 66%, color-mix(in oklab, var(--tertiary) 8%, transparent), transparent 30%);
+  content: "";
+  filter: blur(34px);
+  animation: ambient-drift 22s ease-in-out infinite alternate;
+}
+
+.ambient-field::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 40%, transparent 0%, color-mix(in oklab, var(--background) 34%, transparent) 74%);
+  content: "";
+}
+
+.typo-display,
+.display-title {
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.display-title {
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: 600;
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+.typo-title,
+.section-heading-title {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.typo-body {
+  max-width: 72ch;
+  text-wrap: pretty;
+}
+
+.typo-meta,
+.section-title,
+.section-kicker,
+.status-line,
+.ledger-label {
   font-family: var(--font-ibm-plex-mono), monospace;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.08em;
+}
+
+.section-heading-title {
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.section-heading-context {
+  max-width: 30ch;
+  font-family: var(--font-ibm-plex-mono), monospace;
+  font-size: 0.68rem;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-wrap: pretty;
+}
+
+.surface-card,
+.surface-panel {
+  border: 1px solid var(--surface-border);
+  background: color-mix(in oklab, var(--surface) 92%, transparent);
 }
 
 .surface-card {
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.surface-card:hover {
+  border-color: color-mix(in oklab, var(--accent) 54%, var(--surface-border));
+  background: var(--surface-strong);
+}
+
+.ledger-row {
+  border-top: 1px solid color-mix(in oklab, var(--surface-border) 68%, transparent);
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.ledger-row:last-child {
+  border-bottom: 1px solid color-mix(in oklab, var(--surface-border) 68%, transparent);
+}
+
+.ledger-row:hover {
+  border-color: color-mix(in oklab, var(--accent) 48%, var(--surface-border));
+  background: color-mix(in oklab, var(--surface-strong) 54%, transparent);
+}
+
+.status-dot {
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  flex: 0 0 auto;
+  border-radius: 9999px;
+  background: var(--tertiary);
+  animation: status-pulse 2.6s ease-in-out infinite;
+}
+
+.hero-avatar {
   border: 1px solid var(--surface-border);
-  background: linear-gradient(180deg, rgba(23, 19, 10, 0.94), rgba(10, 9, 6, 0.9));
+  background: var(--surface);
+  filter: grayscale(1) contrast(1.05);
 }
 
-:root[data-theme="light"] .surface-card {
-  background: linear-gradient(180deg, rgba(255, 249, 236, 0.96), rgba(255, 243, 217, 0.92));
+.focus-ring:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
-.anchor-target {
-  scroll-margin-top: 100px;
+@keyframes ambient-drift {
+  0% {
+    transform: translate3d(-1.5%, -1%, 0) scale(1);
+  }
+
+  100% {
+    transform: translate3d(1.5%, 1%, 0) scale(1.04);
+  }
+}
+
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

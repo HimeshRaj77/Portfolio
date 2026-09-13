@@ -22,9 +22,9 @@ export const codeReviewerArchitectureDiagram = `graph TD
     API -- "6a. Asynchronous Data Stream" --> HM
     API -- "6b. Processed Results" --> UI
 
-    classDef client fill:#1f1a0d,stroke:#c7a54a,color:#f7e8bf,stroke-width:2px;
-    classDef backend fill:#2a220f,stroke:#d4af37,color:#f9eecd,stroke-width:2px;
-    classDef ai fill:#17140b,stroke:#9f8438,color:#e8d7ab,stroke-width:2px;
+    classDef client fill:#15232a,stroke:#5b9ca8,color:#e6faff,stroke-width:2px;
+    classDef backend fill:#1b3134,stroke:#8ff5ff,color:#efffff,stroke-width:2px;
+    classDef ai fill:#12252a,stroke:#5fdbe5,color:#e0fbf7,stroke-width:2px;
 
     class UI,HM client;
     class API,AST backend;
@@ -55,9 +55,9 @@ export const codeReviewerArchitectureDiagram = `graph TD
     CleanRoom -- "Run Joint Computations" --> Analytics
     Analytics -- "Aggregated Insights (No Raw PII)" --> Dashboard
 
-    classDef provider fill:#201a0c,stroke:#b89234,color:#f3e2b8,stroke-width:2px;
-    classDef core fill:#2b2410,stroke:#d4af37,color:#faefcf,stroke-width:2px;
-    classDef consumer fill:#17130a,stroke:#8f7632,color:#ddca99,stroke-width:2px;
+    classDef provider fill:#15232a,stroke:#5b9ca8,color:#e6faff,stroke-width:2px;
+    classDef core fill:#1b3134,stroke:#8ff5ff,color:#efffff,stroke-width:2px;
+    classDef consumer fill:#12252a,stroke:#5fdbe5,color:#e0fbf7,stroke-width:2px;
 
     class OrgA,OrgB provider;
     class Gateway,Anonymizer,CleanRoom,Analytics core;
@@ -85,9 +85,9 @@ export const codeReviewerArchitectureDiagram = `graph TD
       API -- "Aggregated 10-100x Faster Results" --> Client
     end
 
-    classDef storage fill:#1c180d,stroke:#a88734,color:#ead8ad,stroke-width:2px;
-    classDef process fill:#2a220f,stroke:#d4af37,color:#fff1d1,stroke-width:2px;
-    classDef client fill:#141108,stroke:#7c652c,color:#d8c38f,stroke-width:2px;
+    classDef storage fill:#15232a,stroke:#5b9ca8,color:#e6faff,stroke-width:2px;
+    classDef process fill:#1b3134,stroke:#8ff5ff,color:#efffff,stroke-width:2px;
+    classDef client fill:#12252a,stroke:#5fdbe5,color:#e0fbf7,stroke-width:2px;
 
     class Raw,Parquet,Chroma,SQLite storage;
     class ETL,API process;
@@ -120,9 +120,9 @@ export const codeReviewerArchitectureDiagram = `graph TD
     Handler -- "Stream Chunks" --> NIO
     NIO -- "Delivery (-35% buffering latency)" --> C1 & C2 & CN
 
-    classDef core fill:#28210f,stroke:#c8a74a,color:#f7e9c1,stroke-width:2px;
-    classDef io fill:#19140b,stroke:#9a7f36,color:#e2cf9f,stroke-width:2px;
-    classDef external fill:#100f0b,stroke:#6e5b2a,color:#cfba86,stroke-width:2px;
+    classDef core fill:#1b3134,stroke:#8ff5ff,color:#efffff,stroke-width:2px;
+    classDef io fill:#15232a,stroke:#5b9ca8,color:#e6faff,stroke-width:2px;
+    classDef external fill:#12252a,stroke:#5fdbe5,color:#e0fbf7,stroke-width:2px;
 
     class NIO,Handler core;
     class MetaDB,Storage io;

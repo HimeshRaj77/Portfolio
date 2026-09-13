@@ -9,12 +9,12 @@ type SectionShellProps = {
 
 export function SectionShell({ id, title, eyebrow, children }: SectionShellProps) {
   return (
-    <section id={id} className="anchor-target border-t border-surface-border py-10 md:py-12" aria-labelledby={`${id}-title`}>
-      <div className="mb-5 flex items-center justify-between gap-4">
-        <h2 id={`${id}-title`} className="section-title text-xs font-semibold uppercase text-muted md:text-sm">
+    <section id={id} className="anchor-target border-t border-surface-border py-14 md:py-20" aria-labelledby={`${id}-title`}>
+      <div className="mb-8 flex flex-col gap-3 border-b border-surface-border/70 pb-4 md:flex-row md:items-end md:justify-between md:gap-6">
+        <h2 id={`${id}-title`} className="section-heading-title text-foreground">
           {title}
         </h2>
-        {eyebrow ? <p className="typo-meta text-xs text-muted md:text-sm">{eyebrow}</p> : null}
+        {eyebrow ? <p className="section-heading-context text-muted md:text-right">{eyebrow}</p> : null}
       </div>
       {children}
     </section>

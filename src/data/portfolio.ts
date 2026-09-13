@@ -27,6 +27,7 @@ export type ExperienceProject = {
   name: string;
   summary: string;
   tech_stack: string[];
+  status: string;
 };
 
 export type ExperienceItem = {
@@ -61,7 +62,7 @@ export const portfolioContent = {
     name: "Himesh Raj",
     title: "AI/ML & Backend Systems Engineer",
     subtitle:
-      "Computer Science engineering student building resilient AI/ML systems, backend platforms, and high-quality data pipelines.",
+      "Building resilient AI/ML platforms, low-latency backends, and fault-tolerant data pipelines.",
     profile_image: "/images/headshot.jpg",
     resume_link: "/resume-himesh-raj.pdf",
   } satisfies HeroContent,
@@ -114,24 +115,28 @@ export const portfolioContent = {
           summary:
             "Designed a document-heavy verification workflow with PDF extraction, AI risk insights, background processing, and multi-stage approval paths.",
           tech_stack: ["FastAPI", "Celery", "Redis", "PyMuPDF", "Gemini", "Docker Compose"],
+          status: "Deployed",
         },
         {
           name: "Voice AI Infrastructure",
           summary:
             "Hardened real-time voice workflows across message brokering, model routing, WebRTC signaling, and SIP telephony integration.",
           tech_stack: ["Node.js", "Redis", "Vertex AI", "WebRTC", "Asterisk SIP"],
+          status: "Real-time optimized",
         },
         {
           name: "Low-Resource Language Pipeline",
           summary:
             "Built a fault-tolerant translation and speech-data pipeline using dictionary retrieval, subword tokenization, model adaptation, and quality filtering.",
           tech_stack: ["Python", "BPE Tokenization", "RAG Retrieval", "Gemini / Groq", "Qwen LoRA"],
+          status: "Production ETL",
         },
         {
           name: "AI-Native ERP Architecture",
           summary:
             "Led a service-oriented ERP design connecting OCR, workflow approvals, inventory, and AI-assisted operations for a paint manufacturing business.",
           tech_stack: ["Python", "FastAPI", "PostgreSQL", "Redis", "OCR / LLM", "Docker Compose"],
+          status: "Architected",
         },
       ],
     },

@@ -17,14 +17,17 @@ export function CoreDomainsSection({ content }: CoreDomainsSectionProps) {
   const entries = Object.entries(content) as [keyof CoreDomainsContent, string[]][];
 
   return (
-    <SectionShell id="systems" title="Core Domains" eyebrow="Architecture and implementation focus">
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {entries.map(([key, values]) => (
-          <article key={key} className="surface-card rounded-md p-5">
-            <h3 className="typo-title text-sm text-foreground md:text-base">{labels[key]}</h3>
-            <ul className="mt-4 flex flex-wrap gap-2" aria-label={labels[key]}>
+    <SectionShell id="systems" title="Core Architecture Matrix" eyebrow="Tools, protocols, and systems I work with">
+      <div className="grid grid-cols-1 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-4">
+        {entries.map(([key, values], index) => (
+          <article key={key} className="flex flex-col">
+            <div className="border-b border-surface-border/70 pb-3">
+              <span className="ledger-label text-[10px] uppercase text-accent">{`Col_${String(index + 1).padStart(2, "0")} //`}</span>
+              <h3 className="typo-title mt-2 text-lg font-medium uppercase text-foreground">{labels[key]}</h3>
+            </div>
+            <ul className="mt-2 divide-y divide-surface-border/30 font-mono text-xs leading-relaxed text-muted" aria-label={labels[key]}>
               {values.map((value) => (
-                <li key={value} className="typo-meta rounded border border-surface-border bg-black/15 px-2 py-1 text-xs text-muted">
+                <li key={value} className="py-2 transition-colors hover:text-accent">
                   {value}
                 </li>
               ))}

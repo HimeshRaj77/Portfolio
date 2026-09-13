@@ -9,40 +9,41 @@ type ExperienceSectionProps = {
 export function ExperienceSection({ experience }: ExperienceSectionProps) {
   return (
     <SectionShell id="experience" title="Experience" eyebrow="AI/ML internship and systems work">
-      <div className="grid gap-5">
+      <div className="flex flex-col">
         {experience.map((item) => (
-          <article key={`${item.organization}-${item.role}`} className="surface-card rounded-md p-5 md:p-6">
-            <div className="flex flex-col gap-2 border-b border-surface-border pb-5 md:flex-row md:items-start md:justify-between md:gap-4">
+          <article key={`${item.organization}-${item.role}`}>
+            <div className="flex flex-col gap-3 border-b border-surface-border/70 pb-5 md:flex-row md:items-end md:justify-between md:gap-6">
               <div>
-                <h3 className="typo-title text-lg text-foreground md:text-xl">{item.role}</h3>
-                <p className="mt-1 text-sm text-accent">{item.organization}</p>
+                <p className="section-kicker text-[10px] uppercase text-accent md:text-xs">{"01 // Production Work"}</p>
+                <h3 className="typo-title mt-2 text-2xl font-medium uppercase text-foreground md:text-3xl">Ledger &amp; Systems Architecture</h3>
               </div>
-              <p className="typo-meta text-xs uppercase tracking-wide text-muted md:text-right">{item.period}</p>
+              <p className="typo-meta text-xs uppercase text-muted md:text-right">{item.organization} {"//"} {item.period}</p>
             </div>
 
-            <p className="typo-body mt-5 max-w-4xl text-sm leading-relaxed text-muted md:text-base">{item.summary}</p>
+            <p className="typo-body mt-6 max-w-3xl text-sm leading-relaxed text-muted md:text-base">{item.summary}</p>
 
-            <ul className="mt-5 grid gap-3 text-sm leading-relaxed text-muted md:grid-cols-2" aria-label={`${item.role} highlights`}>
-              {item.highlights.map((highlight) => (
-                <li key={highlight} className="border-l-2 border-accent/60 pl-3">
-                  {highlight}
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-6 grid grid-cols-1 gap-3 lg:grid-cols-2" aria-label="Internship project highlights">
-              {item.projects.map((project) => (
-                <article key={project.name} className="rounded border border-surface-border p-4">
-                  <p className="section-title text-[10px] uppercase tracking-wide text-muted">Project Highlight</p>
-                  <h4 className="typo-title mt-2 text-base text-foreground">{project.name}</h4>
-                  <p className="typo-body mt-2 text-sm leading-relaxed text-muted">{project.summary}</p>
-                  <ul className="mt-3 flex flex-wrap gap-2" aria-label={`${project.name} tech stack`}>
-                    {project.tech_stack.map((tech) => (
-                      <li key={tech} className="typo-meta rounded border border-surface-border px-2 py-1 text-xs text-muted">
-                        {tech}
-                      </li>
-                    ))}
-                  </ul>
+            <div className="mt-6" aria-label="Internship project highlights">
+              {item.projects.map((project, index) => (
+                <article key={project.name} className="ledger-row px-1 py-7 md:px-3">
+                  <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-8">
+                    <div className="flex flex-col gap-2 lg:col-span-3">
+                      <span className="ledger-label text-[10px] uppercase text-accent">{`SYS_PRD // 0${index + 1}`}</span>
+                      <h4 className="typo-title text-lg font-medium text-foreground md:text-xl">{project.name}</h4>
+                      <span className="ledger-label text-[10px] uppercase text-tertiary">Status: {project.status}</span>
+                    </div>
+                    <div className="flex flex-col gap-3 lg:col-span-6">
+                      <p className="typo-body text-sm leading-relaxed text-foreground md:text-base">{project.summary}</p>
+                      {item.highlights[index] ? <p className="font-mono text-xs leading-relaxed text-muted md:text-sm">&gt; {item.highlights[index]}</p> : null}
+                    </div>
+                    <div className="flex flex-col gap-2 lg:col-span-3">
+                      <span className="ledger-label text-[10px] uppercase text-foreground">{"// Stack Discipline"}</span>
+                      <ul className="flex flex-wrap gap-x-2 gap-y-1 font-mono text-[10px] uppercase leading-relaxed text-muted" aria-label={`${project.name} tech stack`}>
+                        {project.tech_stack.map((tech) => (
+                          <li key={tech}>{tech}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
                 </article>
               ))}
             </div>

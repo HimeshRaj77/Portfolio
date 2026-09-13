@@ -81,7 +81,7 @@ export default function RootLayout({
     const saved = localStorage.getItem(key);
     const theme = saved === "light" || saved === "dark"
       ? saved
-      : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      : "dark";
     document.documentElement.dataset.theme = theme;
   } catch (_) {
     document.documentElement.dataset.theme = "dark";
