@@ -7,6 +7,7 @@ type NavbarProps = {
 };
 
 const targetMap: Record<string, string> = {
+  Experience: "experience",
   Projects: "projects",
   Systems: "systems",
   About: "about",

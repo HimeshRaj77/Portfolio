@@ -1,6 +1,7 @@
 import { AboutSection } from "@/components/about-section";
 import { ContactSection } from "@/components/contact-section";
 import { CoreDomainsSection } from "@/components/core-domains-section";
+import { ExperienceSection } from "@/components/experience-section";
 import { GithubSection } from "@/components/github-section";
 import { HeroSection } from "@/components/hero-section";
 import { Mermaid } from "@/components/Mermaid";
@@ -11,13 +12,14 @@ import { predefinedExamples } from "@/data/diagrams";
 import { portfolioContent } from "@/data/portfolio";
 
 export default function Home() {
-  const { hero, coreDomains, projects, github, about, contact } = portfolioContent;
+  const { hero, coreDomains, experience, projects, github, about, contact } = portfolioContent;
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar items={portfolioContent.navItems} />
       <main className="mx-auto w-full max-w-6xl px-5 pb-24 pt-12 md:px-8 md:pt-16">
         <HeroSection content={hero} />
+        <ExperienceSection experience={experience} />
         <CoreDomainsSection content={coreDomains} />
         <SectionShell id="system-design" title="System Design Section" eyebrow="Focused architecture visualizations">
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">

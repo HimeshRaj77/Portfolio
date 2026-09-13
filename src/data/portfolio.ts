@@ -3,6 +3,7 @@ export type HeroContent = {
   title: string;
   subtitle: string;
   profile_image: string;
+  resume_link: string;
 };
 
 export type CoreDomainsContent = {
@@ -20,6 +21,21 @@ export type ProjectItem = {
   architecture_description: string;
   outcomes: string;
   github_link: string;
+};
+
+export type ExperienceProject = {
+  name: string;
+  summary: string;
+  tech_stack: string[];
+};
+
+export type ExperienceItem = {
+  organization: string;
+  role: string;
+  period: string;
+  summary: string;
+  highlights: string[];
+  projects: ExperienceProject[];
 };
 
 export type GithubContent = {
@@ -40,42 +56,86 @@ export type ContactContent = {
 };
 
 export const portfolioContent = {
-  navItems: ["Projects", "Systems", "About", "Contact"],
+  navItems: ["Experience", "Projects", "Systems", "About", "Contact"],
   hero: {
     name: "Himesh Raj",
     title: "AI/ML & Backend Systems Engineer",
     subtitle:
-      "Computer Science Major specializing in Spring Boot, RAG Pipelines, and Distributed Architecture.",
+      "Computer Science engineering student building resilient AI/ML systems, backend platforms, and high-quality data pipelines.",
     profile_image: "/images/headshot.jpg",
+    resume_link: "/resume-himesh-raj.pdf",
   } satisfies HeroContent,
   coreDomains: {
     AI_ML_Systems: [
       "RAG Pipelines",
-      "LLM Integration",
-      "Natural Language to SQL",
-      "Pandas",
-      "NumPy",
-      "LangChain",
+      "Gemini / Vertex AI",
+      "Multimodal OCR",
+      "Embeddings",
+      "LoRA / PEFT",
+      "Hugging Face",
     ],
     Backend_Systems: [
-      "Java",
-      "Spring Boot 3.x",
-      "Spring Security",
-      "Spring Data JPA",
-      "RESTful APIs",
-      "JWT Authentication",
+      "Java 17 / 21",
+      "Spring Boot",
+      "Python / FastAPI",
+      "Celery / Redis",
+      "REST APIs",
+      "JWT / RBAC",
+      "WebSocket / SSE",
     ],
-    Databases: ["MySQL", "SQLite", "H2 Database", "ChromaDB (Vector)"],
+    Databases: ["PostgreSQL", "SQLite", "H2 Database", "ChromaDB (Vector)", "MinIO / S3"],
     Languages_and_Tools: [
-      "C",
-      "C++",
       "Python",
+      "TypeScript",
+      "SQL",
       "Maven",
-      "Docker",
+      "Docker Compose",
       "Git",
-      "JavaParser",
+      "GitHub Actions",
+      "Prometheus / Grafana",
     ],
   } satisfies CoreDomainsContent,
+  experience: [
+    {
+      organization: "Aelyx Pvt Ltd",
+      role: "AI/ML Intern",
+      period: "Apr 2026 - Present",
+      summary:
+        "Building production-oriented AI, backend, and data systems across document processing, voice infrastructure, language technology, and enterprise workflows.",
+      highlights: [
+        "Built an institutional loan platform with 88 REST endpoints, asynchronous PDF processing, multi-stage approvals, and a nine-service Docker Compose deployment with MinIO, Prometheus, and Grafana.",
+        "Improved a Voice AI backend by repairing Redis pub/sub handling, consolidating Gemini routing through Vertex AI, stabilizing ICE signaling, and integrating Asterisk SIP telephony.",
+        "Engineered an end-to-end ETL pipeline that transformed religious manuscripts into high-quality datasets for AI transcription model training.",
+        "Led the end-to-end design of an AI-integrated ERP system for a paint manufacturer.",
+      ],
+      projects: [
+        {
+          name: "AI-Assisted Loan Verification",
+          summary:
+            "Designed a document-heavy verification workflow with PDF extraction, AI risk insights, background processing, and multi-stage approval paths.",
+          tech_stack: ["FastAPI", "Celery", "Redis", "PyMuPDF", "Gemini", "Docker Compose"],
+        },
+        {
+          name: "Voice AI Infrastructure",
+          summary:
+            "Hardened real-time voice workflows across message brokering, model routing, WebRTC signaling, and SIP telephony integration.",
+          tech_stack: ["Node.js", "Redis", "Vertex AI", "WebRTC", "Asterisk SIP"],
+        },
+        {
+          name: "Low-Resource Language Pipeline",
+          summary:
+            "Built a fault-tolerant translation and speech-data pipeline using dictionary retrieval, subword tokenization, model adaptation, and quality filtering.",
+          tech_stack: ["Python", "BPE Tokenization", "RAG Retrieval", "Gemini / Groq", "Qwen LoRA"],
+        },
+        {
+          name: "AI-Native ERP Architecture",
+          summary:
+            "Led a service-oriented ERP design connecting OCR, workflow approvals, inventory, and AI-assisted operations for a paint manufacturing business.",
+          tech_stack: ["Python", "FastAPI", "PostgreSQL", "Redis", "OCR / LLM", "Docker Compose"],
+        },
+      ],
+    },
+  ] satisfies ExperienceItem[],
   projects: [
     {
       slug: "codereviewer",
@@ -136,11 +196,12 @@ export const portfolioContent = {
   } satisfies GithubContent,
   about: {
     short_description:
-      "Computer Science engineering student at IPS Academy Institute of Engineering and Science (Expected 2027). I focus on building resilient backend systems, integrating local LLMs for privacy-first AI solutions, and engineering high-performance data pipelines. Known for calm problem breakdown, reliable end-to-end ownership, and consistent care for code quality.",
+      "Computer Science engineering student at IPS Academy Institute of Engineering and Science (expected 2027) and AI/ML Intern at Aelyx. I build resilient backend systems, privacy-first AI integrations, and high-performance data pipelines, with hands-on experience across Spring Boot, FastAPI, RAG, document intelligence, voice systems, and distributed architecture.",
     areas_of_interest: [
       "Distributed Systems",
       "Data Engineering",
-      "Machine Learning",
+      "Applied Machine Learning",
+      "AI Infrastructure",
     ],
     profile_image: "/images/headshot.jpg",
   } satisfies AboutContent,

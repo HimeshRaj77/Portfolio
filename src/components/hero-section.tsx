@@ -28,6 +28,13 @@ export function HeroSection({ content }: HeroSectionProps) {
           </h1>
           <p className="mt-3 max-w-3xl text-lg text-accent md:text-2xl">{content.title}</p>
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted md:text-base">{content.subtitle}</p>
+          <a
+            href={content.resume_link}
+            download
+            className="mt-6 inline-flex items-center rounded border border-accent px-3 py-2 text-xs font-medium uppercase tracking-wide text-accent transition-colors hover:bg-accent hover:text-background focus-visible:bg-accent focus-visible:text-background focus-visible:outline-none"
+          >
+            Download Resume
+          </a>
         </div>
       </div>
     </section>

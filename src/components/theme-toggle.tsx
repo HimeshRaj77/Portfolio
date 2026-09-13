@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 type ColorTheme = "dark" | "light";
 
 const THEME_STORAGE_KEY = "portfolio-theme";
+const themeListeners = new Set<() => void>();
 
 function getInitialTheme(): ColorTheme {
   if (typeof window === "undefined") {
@@ -19,20 +20,40 @@ function getInitialTheme(): ColorTheme {
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
+function subscribeToTheme(listener: () => void) {
+  themeListeners.add(listener);
+  return () => themeListeners.delete(listener);
+}
+
+function getThemeSnapshot(): ColorTheme {
+  if (typeof document === "undefined") {
+    return "dark";
+  }
+
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+}
+
+function getServerThemeSnapshot(): ColorTheme {
+  return "dark";
+}
+
+function publishTheme(theme: ColorTheme) {
+  document.documentElement.dataset.theme = theme;
+  window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+  themeListeners.forEach((listener) => listener());
+}
+
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<ColorTheme>("dark");
+  const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, getServerThemeSnapshot);
 
   useEffect(() => {
     const initialTheme = getInitialTheme();
-    setTheme(initialTheme);
     document.documentElement.dataset.theme = initialTheme;
   }, []);
 
   function toggleTheme() {
     const nextTheme: ColorTheme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
-    document.documentElement.dataset.theme = nextTheme;
-    window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    publishTheme(nextTheme);
   }
 
   const isLight = theme === "light";

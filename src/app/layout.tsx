@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s | Himesh Raj",
   },
   description:
-    "Engineering portfolio of Himesh Raj focused on Spring Boot systems, RAG pipelines, distributed architecture, and DevOps-aligned backend engineering.",
+    "Engineering portfolio of Himesh Raj focused on AI/ML systems, backend platforms, RAG pipelines, distributed architecture, and data engineering.",
   applicationName: "engineering-portfolio-himesh",
   keywords: [
     "Himesh Raj",
@@ -32,6 +32,8 @@ export const metadata: Metadata = {
     "RAG Pipelines",
     "Distributed Systems",
     "DevOps",
+    "FastAPI",
+    "Data Engineering",
   ],
   authors: [{ name: "Himesh Raj" }],
   creator: "Himesh Raj",
@@ -41,7 +43,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Himesh Raj | AI/ML & Backend Systems Engineer",
     description:
-      "Computer Science Major specializing in Spring Boot, RAG Pipelines, and Distributed Architecture.",
+      "AI/ML and backend systems engineering across RAG, document intelligence, voice infrastructure, and data pipelines.",
     type: "website",
     url: siteUrl,
     siteName: "engineering-portfolio-himesh",
