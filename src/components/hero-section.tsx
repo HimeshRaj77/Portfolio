@@ -37,11 +37,11 @@ export function HeroSection({ content }: HeroSectionProps) {
             </div>
           </div>
           <div className="border-t border-surface-border/70 pt-4 font-mono text-xs uppercase tracking-[0.08em]">
-            <a href={content.resume_link} download className="group flex items-center justify-between py-1 text-foreground transition-colors hover:text-accent focus-visible:text-accent">
+            <a href={content.resume_link} download className="group flex min-h-11 items-center justify-between border border-accent bg-accent px-4 py-2 text-background transition-colors hover:border-accent-strong hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
               <span>[ ↗ ] Download Resume</span>
-              <span className="text-muted transition-colors group-hover:text-accent">PDF</span>
+              <span className="text-background/75">PDF</span>
             </a>
-            <a href="#projects" className="group flex items-center justify-between py-1 text-foreground transition-colors hover:text-accent focus-visible:text-accent">
+            <a href="#projects" className="group flex items-center justify-between py-2 text-foreground transition-colors hover:text-accent focus-visible:text-accent">
               <span>[ → ] View Case Studies</span>
               <span className="text-muted transition-colors group-hover:text-accent">WORK</span>
             </a>
