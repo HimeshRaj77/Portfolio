@@ -7,7 +7,6 @@ import { HeroSection } from "@/components/hero-section";
 import { Mermaid } from "@/components/Mermaid";
 import { Navbar } from "@/components/navbar";
 import { ProjectsSection } from "@/components/projects-section";
-import { PrivateResumesSection } from "@/components/private-resumes-section";
 import { SectionShell } from "@/components/section-shell";
 import { predefinedExamples } from "@/data/diagrams";
 import { portfolioContent } from "@/data/portfolio";
@@ -27,7 +26,6 @@ export default function Home() {
       <main className="relative z-10 w-full pt-16">
         <div className="mx-auto flex w-full max-w-7xl flex-col px-5 pb-20 pt-8 md:px-8 md:pb-28 md:pt-12 lg:px-12">
         <HeroSection content={hero} />
-        <PrivateResumesSection />
         <ExperienceSection experience={experience} />
         <CoreDomainsSection content={coreDomains} />
         <SectionShell id="system-design" title="System Design" eyebrow="Focused architecture visualizations">

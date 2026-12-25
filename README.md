@@ -36,11 +36,11 @@ NEXT_PUBLIC_SITE_URL=https://your-domain.example
 It is used for canonical URLs, Open Graph metadata, `robots.txt`, and `sitemap.xml` generation.
 
 The public resume is the **1st Set Applied AI Engineer** edition at
-`public/resume-himesh-raj.pdf`. A private resume selector appears below the
-hero after deployment and asks for the configured PIN before downloading any
-of its three editions. The first selector choice is the same Applied AI
-Engineer edition as the public PDF; the other two editions remain private and
-must not be committed to this repository.
+`public/resume-himesh-raj.pdf`. The private resume selector asks for the
+configured PIN before downloading any of its three editions. The first
+selector choice is the same Applied AI Engineer edition as the public PDF;
+the other two editions remain private and must not be committed to this
+repository.
 
 Private resume downloads use these server-only environment variables:
 

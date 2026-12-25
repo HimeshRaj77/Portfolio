@@ -25,7 +25,7 @@ const privateHeaders = {
 
 function htmlError(message: string, status: number) {
   return new Response(
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resume download</title></head><body><main><h1>Resume download</h1><p>${message}</p><p><a href="/#private-resumes">Return to private resume access and try again</a></p></main></body></html>`,
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resume download</title></head><body><main><h1>Resume download</h1><p>${message}</p><p><a href="/owner-downloads">Return to private resume access and try again</a></p></main></body></html>`,
     {
       status,
       headers: {
