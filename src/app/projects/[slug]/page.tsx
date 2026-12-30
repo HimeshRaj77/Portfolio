@@ -2,18 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { Mermaid } from "@/components/Mermaid";
 import { Navbar } from "@/components/navbar";
-import { getProjectDiagrams } from "@/data/diagrams";
+import { ProjectPreview } from "@/components/project-preview";
 import { getProjectBySlug, portfolioContent } from "@/data/portfolio";
-import { normalizeExternalUrl } from "@/lib/links";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export async function generateStaticParams() {
-  return portfolioContent.projects.map((project) => ({ slug: project.slug }));
+export function generateStaticParams() {
+  return portfolioContent.projects.map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
@@ -21,36 +19,25 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const project = getProjectBySlug(slug);
 
   if (!project) {
-    return {
-      title: "Project Not Found",
-      description: "Requested project case study was not found.",
-    };
+    return { title: "Project not found", description: "This case study could not be found." };
   }
 
+  const title = `${project.project_title} — Case study`;
   return {
-    title: `${project.project_title} Case Study`,
-    description: project.problem_statement,
-    alternates: {
-      canonical: `/projects/${project.slug}`,
-    },
+    title,
+    description: project.summary,
+    alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
-      title: `${project.project_title} Case Study`,
-      description: project.problem_statement,
+      title,
+      description: project.summary,
       type: "article",
       url: `/projects/${project.slug}`,
-      images: [
-        {
-          url: `/projects/${project.slug}/opengraph-image`,
-          width: 1200,
-          height: 630,
-          alt: `${project.project_title} project case study preview`,
-        },
-      ],
+      images: [{ url: `/projects/${project.slug}/opengraph-image`, width: 1200, height: 630, alt: `${project.project_title} case study` }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${project.project_title} Case Study`,
-      description: project.problem_statement,
+      title,
+      description: project.summary,
       images: [`/projects/${project.slug}/opengraph-image`],
     },
   };
@@ -59,95 +46,73 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
+  if (!project) notFound();
 
-  if (!project) {
-    notFound();
-  }
-
-  const hasRepo = project.github_link !== "Pending";
-  const diagrams = getProjectDiagrams(project.slug);
+  const index = portfolioContent.projects.findIndex((item) => item.slug === slug);
+  const nextProject = portfolioContent.projects[(index + 1) % portfolioContent.projects.length];
 
   return (
     <div className="site-shell min-h-screen bg-background text-foreground">
-      <div className="ambient-field" aria-hidden="true" />
-      <Navbar
-        items={portfolioContent.navItems}
-        resumeLink={portfolioContent.hero.resume_link}
-        githubLink={portfolioContent.github.github_profile_link}
-        linkedin={portfolioContent.contact.linkedin}
-        sectionBasePath="/"
-      />
-      <main className="relative z-10 mx-auto w-full max-w-5xl px-5 pb-20 pt-28 md:px-8 md:pb-28">
-        <div className="mb-10 flex items-center justify-between gap-3 border-b border-surface-border/70 pb-4">
-          <p className="section-kicker text-[10px] uppercase text-accent md:text-xs">Project Case Study</p>
-          <Link href="/#projects" className="font-mono text-[10px] uppercase tracking-[0.08em] text-accent transition-colors hover:text-foreground focus-visible:text-foreground">
-            [ ← Back to Projects ]
-          </Link>
-        </div>
+      <Navbar />
+      <main className="relative z-10 mx-auto w-full max-w-[1240px] px-5 pb-20 pt-28 sm:px-8 md:pt-36 lg:px-12 lg:pb-28">
+        <Link href="/#projects" className="inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.12em] text-muted transition-colors hover:text-accent sm:text-xs">
+          <span aria-hidden="true">←</span> All selected work
+        </Link>
 
-        <h1 className="typo-display text-4xl font-medium uppercase text-foreground md:text-6xl">{project.project_title}</h1>
-        <p className="typo-body mt-5 max-w-3xl text-base leading-relaxed text-muted md:text-lg">{project.problem_statement}</p>
+        <header className="mt-12 border-b border-surface-border pb-10 sm:mt-16 sm:pb-14">
+          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent sm:text-xs">Aelyx Pvt Ltd · Internship case study</p>
+          <h1 className="mt-5 max-w-5xl font-[family-name:var(--font-display)] text-[clamp(2.4rem,12vw,3rem)] italic leading-[0.96] tracking-[-0.045em] sm:text-7xl lg:text-[6.5rem]">
+            {project.project_title}
+          </h1>
+          <p className="mt-7 max-w-3xl text-lg leading-relaxed text-muted sm:text-xl lg:text-2xl">{project.summary}</p>
+          <div className="mt-8 grid gap-6 border-t border-surface-border/70 pt-5 sm:grid-cols-[1fr_1.3fr] sm:gap-10">
+            <div>
+              <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">My role</p>
+              <p className="mt-2 max-w-sm text-sm leading-relaxed sm:text-base">{project.role}</p>
+            </div>
+            <div>
+              <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">Tools I used</p>
+              <ul className="mt-2 flex flex-wrap gap-x-2 gap-y-2 text-sm sm:text-base" aria-label="Technology used">
+                {project.tech_stack.map((technology) => (
+                  <li key={technology} className="after:ml-2 after:text-accent after:content-['/'] last:after:content-none">
+                    {technology}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </header>
 
-      <section className="surface-panel mt-10 p-5 md:p-6" aria-labelledby="architecture-heading">
-        <h2 id="architecture-heading" className="section-kicker text-[10px] uppercase text-accent md:text-xs">
-          Architecture
-        </h2>
-        <p className="typo-body mt-4 text-sm leading-relaxed text-foreground md:text-base">{project.architecture_description}</p>
-      </section>
+        <section className="mx-auto max-w-5xl py-12 sm:py-16" aria-label={`${project.project_title} product preview`}>
+          <ProjectPreview slug={project.slug} />
+        </section>
 
-      {diagrams.length > 0 ? (
-        <section className="surface-panel mt-5 p-5 md:p-6" aria-labelledby="diagram-heading">
-          <h2 id="diagram-heading" className="section-kicker text-[10px] uppercase text-accent md:text-xs">
-            System Diagrams
-          </h2>
-          <div className="mt-4 grid grid-cols-1 gap-4">
-            {diagrams.map((diagram) => (
-              <article key={diagram.title} className="border-t border-surface-border/50 pt-4 first:border-t-0 first:pt-0">
-                <h3 className="typo-meta text-[10px] uppercase text-muted">{diagram.title}</h3>
-                <div className="mt-3">
-                  <Mermaid chart={diagram.chart} ariaLabel={`${project.project_title} ${diagram.title}`} diagramTheme="site" />
+        <div className="mx-auto max-w-5xl">
+          <div className="space-y-12 sm:space-y-16">
+            {project.sections.map((section, sectionIndex) => (
+              <section key={section.heading} className="grid gap-4 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-8">
+                <h2 className="pt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-accent">{String(sectionIndex + 1).padStart(2, "0")} / {section.heading}</h2>
+                <div className="space-y-4">
+                  {section.paragraphs.map((paragraph) => (
+                    <p key={paragraph} className="max-w-2xl text-base leading-[1.8] text-foreground/90 sm:text-lg">{paragraph}</p>
+                  ))}
                 </div>
-              </article>
+              </section>
             ))}
           </div>
-        </section>
-      ) : null}
 
-      <section className="surface-panel mt-5 p-5 md:p-6" aria-labelledby="tech-stack-heading">
-        <h2 id="tech-stack-heading" className="section-kicker text-[10px] uppercase text-accent md:text-xs">
-          Tech Stack
-        </h2>
-        <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 font-mono text-xs uppercase text-muted" aria-label={`${project.project_title} tech stack`}>
-          {project.tech_stack.map((tech) => (
-            <li key={tech}>{`// ${tech}`}</li>
-          ))}
-        </ul>
-      </section>
+        </div>
 
-      <section className="mt-5 border-y border-accent/35 bg-accent/8 p-5 md:p-6" aria-labelledby="outcomes-heading">
-        <h2 id="outcomes-heading" className="section-kicker text-[10px] uppercase text-accent md:text-xs">
-          Outcomes
-        </h2>
-        <p className="typo-body mt-4 text-sm leading-relaxed text-foreground md:text-base">{project.outcomes}</p>
-      </section>
-
-      <section className="surface-panel mt-5 p-5 md:p-6" aria-labelledby="code-heading">
-        <h2 id="code-heading" className="section-kicker text-[10px] uppercase text-accent md:text-xs">
-          Source Code
-        </h2>
-        {hasRepo ? (
-          <a
-            href={normalizeExternalUrl(project.github_link)}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-4 inline-block font-mono text-xs uppercase tracking-[0.08em] text-accent transition-colors hover:text-foreground focus-visible:text-foreground"
-          >
-            [ View Repository ↗ ]
-          </a>
-        ) : (
-          <p className="typo-body mt-4 font-mono text-xs uppercase text-muted">Source restricted</p>
-        )}
-      </section>
+        <nav className="mt-16 grid border-y border-surface-border sm:mt-24 sm:grid-cols-2" aria-label="Case study navigation">
+          <Link href="/#projects" className="group py-6 pr-5 transition-colors hover:text-accent sm:py-8">
+            <span className="block font-mono text-[9px] uppercase tracking-[0.15em] text-muted">Back to</span>
+            <span className="mt-2 block font-[family-name:var(--font-display)] text-2xl italic sm:text-3xl">Selected work <span aria-hidden="true">↗</span></span>
+          </Link>
+          <Link href={`/projects/${nextProject.slug}`} className="group border-t border-surface-border py-6 transition-colors hover:text-accent sm:border-l sm:border-t-0 sm:py-8 sm:pl-8">
+            <span className="block font-mono text-[9px] uppercase tracking-[0.15em] text-muted">Next case study</span>
+            <span className="mt-2 block font-[family-name:var(--font-display)] text-2xl italic sm:text-3xl">{nextProject.project_title} <span aria-hidden="true">→</span></span>
+          </Link>
+        </nav>
       </main>
     </div>
   );

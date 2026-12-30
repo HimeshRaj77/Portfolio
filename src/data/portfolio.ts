@@ -1,220 +1,109 @@
-export type HeroContent = {
-  name: string;
-  title: string;
-  subtitle: string;
-  profile_image: string;
-  resume_link: string;
-};
-
-export type CoreDomainsContent = {
-  AI_ML_Systems: string[];
-  Backend_Systems: string[];
-  Databases: string[];
-  Languages_and_Tools: string[];
+export type ProjectSection = {
+  heading: string;
+  paragraphs: string[];
 };
 
 export type ProjectItem = {
   slug: string;
   project_title: string;
-  problem_statement: string;
-  tech_stack: string[];
-  architecture_description: string;
-  outcomes: string;
-  github_link: string;
-};
-
-export type ExperienceProject = {
-  name: string;
   summary: string;
-  tech_stack: string[];
-  status: string;
-};
-
-export type ExperienceItem = {
-  organization: string;
   role: string;
-  period: string;
-  summary: string;
-  highlights: string[];
-  projects: ExperienceProject[];
-};
-
-export type GithubContent = {
-  github_profile_link: string;
-  highlighted_repos: string[];
-};
-
-export type AboutContent = {
-  short_description: string;
-  areas_of_interest: string[];
-  profile_image: string;
-};
-
-export type ContactContent = {
-  email: string;
-  linkedin: string;
-  phone: string;
+  tech_stack: string[];
+  sections: ProjectSection[];
 };
 
 export const portfolioContent = {
-  navItems: ["Experience", "Projects", "Systems", "About", "Contact"],
   hero: {
     name: "Himesh Raj",
-    title: "AI/ML & Backend Systems Engineer",
+    title: "Applied AI Engineer",
     subtitle:
-      "Building resilient AI/ML platforms, low-latency backends, and fault-tolerant data pipelines.",
+      "I make everyday work easier to get right, from a batch leaving the shop floor to a speech model finishing a sentence.",
     profile_image: "/images/headshot.jpg",
     resume_link: "/resume-himesh-raj.pdf",
-  } satisfies HeroContent,
-  coreDomains: {
-    AI_ML_Systems: [
-      "RAG Pipelines",
-      "Gemini / Vertex AI",
-      "Multimodal OCR",
-      "Embeddings",
-      "LoRA / PEFT",
-      "Hugging Face",
-    ],
-    Backend_Systems: [
-      "Java 17 / 21",
-      "Spring Boot",
-      "Python / FastAPI",
-      "Celery / Redis",
-      "REST APIs",
-      "JWT / RBAC",
-      "WebSocket / SSE",
-    ],
-    Databases: ["PostgreSQL", "SQLite", "H2 Database", "ChromaDB (Vector)", "MinIO / S3"],
-    Languages_and_Tools: [
-      "Python",
-      "TypeScript",
-      "SQL",
-      "Maven",
-      "Docker Compose",
-      "Git",
-      "GitHub Actions",
-      "Prometheus / Grafana",
-    ],
-  } satisfies CoreDomainsContent,
-  experience: [
-    {
-      organization: "Aelyx Pvt Ltd",
-      role: "AI/ML Intern",
-      period: "Apr 2026 - Present",
-      summary:
-        "Building production-oriented AI, backend, and data systems across document processing, voice infrastructure, language technology, and enterprise workflows.",
-      highlights: [
-        "Built an institutional loan platform with 88 REST endpoints, asynchronous PDF processing, multi-stage approvals, and a nine-service Docker Compose deployment with MinIO, Prometheus, and Grafana.",
-        "Improved a Voice AI backend by repairing Redis pub/sub handling, consolidating Gemini routing through Vertex AI, stabilizing ICE signaling, and integrating Asterisk SIP telephony.",
-        "Engineered an end-to-end ETL pipeline that transformed religious manuscripts into high-quality datasets for AI transcription model training.",
-        "Led the end-to-end design of an AI-integrated ERP system for a paint manufacturer.",
-      ],
-      projects: [
-        {
-          name: "AI-Assisted Loan Verification",
-          summary:
-            "Designed a document-heavy verification workflow with PDF extraction, AI risk insights, background processing, and multi-stage approval paths.",
-          tech_stack: ["FastAPI", "Celery", "Redis", "PyMuPDF", "Gemini", "Docker Compose"],
-          status: "Deployed",
-        },
-        {
-          name: "Voice AI Infrastructure",
-          summary:
-            "Hardened real-time voice workflows across message brokering, model routing, WebRTC signaling, and SIP telephony integration.",
-          tech_stack: ["Node.js", "Redis", "Vertex AI", "WebRTC", "Asterisk SIP"],
-          status: "Real-time optimized",
-        },
-        {
-          name: "Low-Resource Language Pipeline",
-          summary:
-            "Built a fault-tolerant translation and speech-data pipeline using dictionary retrieval, subword tokenization, model adaptation, and quality filtering.",
-          tech_stack: ["Python", "BPE Tokenization", "RAG Retrieval", "Gemini / Groq", "Qwen LoRA"],
-          status: "Production ETL",
-        },
-        {
-          name: "AI-Native ERP Architecture",
-          summary:
-            "Led a service-oriented ERP design connecting OCR, workflow approvals, inventory, and AI-assisted operations for a paint manufacturing business.",
-          tech_stack: ["Python", "FastAPI", "PostgreSQL", "Redis", "OCR / LLM", "Docker Compose"],
-          status: "Architected",
-        },
-      ],
-    },
-  ] satisfies ExperienceItem[],
-  projects: [
-    {
-      slug: "codereviewer",
-      project_title: "CodeReviewer",
-      problem_statement:
-        "Reducing manual code review time while maintaining strict data privacy.",
-      tech_stack: ["JavaParser", "Ollama LLM", "JavaFX"],
-      architecture_description:
-        "Decoupled client-server system using AST-based static analysis and privacy-first local LLM integration.",
-      outcomes:
-        "Reduced manual code review time by ~40% and processed files 3x faster than cloud-based API solutions without data egress.",
-      github_link: "https://github.com/HimeshRaj77/Java Code Reviewer.git",
-    },
-    {
-      slug: "floatchat",
-      project_title: "FloatChat",
-      problem_statement:
-        "Optimizing querying and storage for raw NetCDF datasets for scientific analysis.",
-      tech_stack: ["SQLite", "ChromaDB", "RAG"],
-      architecture_description:
-        "Hybrid architecture with SQLite indexing for geospatial lookups and an ETL pipeline converting datasets into partitioned Parquet files.",
-      outcomes:
-        "Achieved 10-100x faster query performance and reduced storage footprint by 60-80% via ChromaDB compression.",
-      github_link: "https://github.com/HimeshRaj77/FloatChat.git",
-    },
-    {
-      slug: "streamhub",
-      project_title: "StreamHub",
-      problem_statement:
-        "Managing high-load media streaming with minimal client-side buffering latency.",
-      tech_stack: ["Java NIO", "FFmpeg", "HTTP Byte-Range"],
-      architecture_description:
-        "Resilient media server utilizing Non-blocking I/O and automated metadata extraction.",
-      outcomes:
-        "Handled 500+ concurrent sessions with constant memory footprint and reduced client buffering latency by 35%.",
-      github_link: "https://github.com/HimeshRaj77/MediaHub.git",
-    },
-    {
-      slug: "zerovault",
-      project_title: "ZeroVault",
-      problem_statement:
-        "Providing secure, privacy-compliant data collaboration for the Indian market.",
-      tech_stack: [
-        "Spring Boot",
-        "Distributed Systems",
-        "Privacy-Preserving Tech",
-      ],
-      architecture_description:
-        "A privacy-focused data clean room designed to allow organizations to analyze shared datasets without exposing underlying PII.",
-      outcomes:
-        "Ongoing development for a highly secure, localized data aggregation platform.",
-      github_link: "Pending",
-    },
-  ] satisfies ProjectItem[],
-  github: {
-    github_profile_link: "https://github.com/HimeshRaj77",
-    highlighted_repos: ["Java Code Reviewer", "FloatChat", "MediaHub"],
-  } satisfies GithubContent,
-  about: {
-    short_description:
-      "Computer Science engineering student at IPS Academy Institute of Engineering and Science (expected 2027) and AI/ML Intern at Aelyx. I build resilient backend systems, privacy-first AI integrations, and high-performance data pipelines, with hands-on experience across Spring Boot, FastAPI, RAG, document intelligence, voice systems, and distributed architecture.",
-    areas_of_interest: [
-      "Distributed Systems",
-      "Data Engineering",
-      "Applied Machine Learning",
-      "AI Infrastructure",
-    ],
-    profile_image: "/images/headshot.jpg",
-  } satisfies AboutContent,
+  },
   contact: {
     email: "mailforhimesh@gmail.com",
-    linkedin: "www.linkedin.com/in/himesh-raj-778834319",
-    phone: "+91 7667883137",
-  } satisfies ContactContent,
+    linkedin: "https://www.linkedin.com/in/1himeshraj",
+  },
+  github: {
+    github_profile_link: "https://github.com/HimeshRaj77",
+  },
+  projects: [
+    {
+      slug: "manufacturing-erp",
+      project_title: "Manufacturing ERP",
+      summary: "I made production and stock transitions safer and cut median order-pricing response time from 64 ms to 14 ms.",
+      role: "AI/ML Intern · led two developers on a shared product team",
+      tech_stack: ["Python", "FastAPI", "React", "PostgreSQL", "Redis"],
+      sections: [
+        {
+          heading: "The work",
+          paragraphs: [
+            "Paint manufacturing batches move through quality checks, intermediate stock, packing and dispatch. I made the final quality check and stock update a single transaction. A retry can’t add the same batch twice. I routed output into semi-finished stock, and constrained intermediates to labelled drums and later-batch use.",
+            "I tightened multipack conversion and stock-first label printing, added WhatsApp order drafts for staff review, and linked billing events to TallyPrime.",
+            "Connection reuse and lookup caching also made order pricing respond faster.",
+          ],
+        },
+        {
+          heading: "AI with a human in control",
+          paragraphs: [
+            "I built 13 ERP agents with permission-checked, read-only tools and cited evidence. The assistant proposes an action and waits for the employee to confirm under their own permissions.",
+          ],
+        },
+      ],
+    },
+    {
+      slug: "loan-verification",
+      project_title: "Loan verification",
+      summary: "I kept applicant figures out of underwriting until a reviewer approved them.",
+      role: "AI/ML Intern · application review and financial analysis",
+      tech_stack: ["FastAPI", "Next.js", "Gemini", "Celery", "PostgreSQL", "Docker"],
+      sections: [
+        {
+          heading: "The review boundary",
+          paragraphs: [
+            "Reviewers need to assess financial documents without letting unreviewed applicant figures silently shape underwriting. I changed the calculation path so applicant-provided values count only after a reviewer accepts them. Pending and rejected values stay out, and invalid values such as NaN and Infinity are rejected.",
+            "I added backend regression coverage and CI checks for this rule, keeping the approval boundary enforced in the backend calculation path.",
+          ],
+        },
+        {
+          heading: "Document processing",
+          paragraphs: [
+            "Gemini and Celery workers extract financial data and flag policy risks for multi-stage review. I improved document-processing recovery and missing-document status so reviewers can see when an input is absent or processing needs attention.",
+          ],
+        },
+        {
+          heading: "Operations",
+          paragraphs: [
+            "I deployed the system with Docker Compose and GitHub Actions, with Prometheus and Grafana tracking model token use, latency and cost. Reviewers can inspect extracted information and risk signals, then decide which applicant values become part of the financial analysis.",
+          ],
+        },
+      ],
+    },
+    {
+      slug: "real-time-speech",
+      project_title: "Real-time speech",
+      summary:
+        "I changed billing so each second of speech counts once, even when the model processes the same audio twice.",
+      role: "AI/ML Intern · speech collection, inference deployment and real-time reliability",
+      tech_stack: ["Node.js", "Express", "WebSockets", "RunPod", "Whisper", "PostgreSQL", "Redis"],
+      sections: [
+        {
+          heading: "Speech collection and inference",
+          paragraphs: [
+            "I built a recording platform for Lisan ud-Dawat. Fifty speakers contributed 18,325 clips totalling 135 hours. I helped deploy a fine-tuned Whisper Large V3 model as a GPU inference service on an NVIDIA A40, where it returned text for short audio windows in about one second.",
+          ],
+        },
+        {
+          heading: "Reliable usage accounting",
+          paragraphs: [
+            "The service sends partial audio repeatedly before an utterance is final. I base usage on finalized source speech and exclude repeated partials and silence padding.",
+            "I added reconnect guards so recoverable streams keep their state, ended sessions cannot be revived, and stuck GPU work is released when a client disconnects.",
+          ],
+        },
+      ],
+    },
+  ] satisfies ProjectItem[],
 };
 
 export function getProjectBySlug(slug: string) {

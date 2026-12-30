@@ -1,59 +1,73 @@
 import Link from "next/link";
 
-import type { ProjectItem } from "@/data/portfolio";
-import { normalizeExternalUrl } from "@/lib/links";
+import { portfolioContent } from "@/data/portfolio";
+import { ProjectPreview } from "@/components/project-preview";
 
-import { SectionShell } from "./section-shell";
+import styles from "./projects-section.module.css";
 
-type ProjectsSectionProps = {
-  projects: readonly ProjectItem[];
+const projectCopy: Record<string, { eyebrow: string; detail?: string }> = {
+  "manufacturing-erp": {
+    eyebrow: "MANUFACTURING ERP",
+    detail: "Led two developers on a shared ERP team.",
+  },
+  "loan-verification": {
+    eyebrow: "DOCUMENT WORKFLOW",
+  },
+  "real-time-speech": {
+    eyebrow: "REAL-TIME SPEECH",
+  },
 };
 
-export function ProjectsSection({ projects }: ProjectsSectionProps) {
+export function ProjectsSection() {
+  const projects = portfolioContent.projects.filter((project) => projectCopy[project.slug]);
+  const manufacturing = projects.find((project) => project.slug === "manufacturing-erp");
+  const others = projects.filter((project) => project.slug !== "manufacturing-erp");
+
   return (
-    <SectionShell id="projects" title="Case Studies & Benchmarks" eyebrow="Research systems and measurable outcomes">
-      <div role="list" aria-label="Project list">
-        {projects.map((project, index) => {
-          const isPending = project.github_link === "Pending";
+    <section id="projects" className={styles.section} aria-labelledby="projects-title">
+      <div className={styles.wrapper}>
+        <header className={styles.heading}>
+          <div className={styles.headingLine}>
+            <h2 id="projects-title">Selected work</h2>
+          </div>
+          <p>Selected contributions across manufacturing, finance and speech.</p>
+        </header>
 
-          return (
-            <article key={project.slug} className="ledger-row px-1 py-8 md:px-3 md:py-10" role="listitem">
-              <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12 lg:gap-8">
-                <div className="flex flex-col gap-3 lg:col-span-4">
-                  <h3 className="typo-title text-2xl font-medium text-foreground md:text-3xl">{project.project_title}</h3>
-                  <p className="typo-body text-sm leading-relaxed text-muted">{project.problem_statement}</p>
-                  <ul className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-[10px] uppercase leading-relaxed text-accent" aria-label={`${project.project_title} tech stack`}>
-                    {project.tech_stack.map((tech) => (
-                      <li key={tech}>{`// ${tech}`}</li>
-                    ))}
-                  </ul>
-                </div>
+        {manufacturing && (
+          <article className={`${styles.project} ${styles.featured}`}>
+            <div className={styles.projectInfo}>
+              <span className={styles.eyebrow}>{projectCopy[manufacturing.slug].eyebrow}</span>
+              <h3>{manufacturing.project_title}</h3>
+              <p className={styles.summary}>{manufacturing.summary}</p>
+              <p className={styles.detail}>{projectCopy[manufacturing.slug].detail}</p>
+              <ul className={styles.chips} aria-label="Manufacturing ERP workflows">
+                <li>QC → stock</li><li>Multipack</li><li>Order review</li><li>Tally billing</li>
+              </ul>
+              <p className={styles.outcome}>QC PASS → SEMI-FINISHED STOCK</p>
+              <Link className={styles.caseLink} href={`/projects/${manufacturing.slug}`} aria-label={`Read ${manufacturing.project_title} case study`}>View case study <span aria-hidden="true">↗</span></Link>
+            </div>
+            <div className={styles.previewWrap}>
+              <ProjectPreview slug={manufacturing.slug} />
+            </div>
+          </article>
+        )}
 
-                <div className="flex flex-col gap-4 lg:col-span-5">
-                  <p className="typo-body text-sm leading-relaxed text-foreground md:text-base">{project.architecture_description}</p>
-                  <div className="flex flex-wrap gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.08em]">
-                    <Link href={`/projects/${project.slug}`} className="text-accent transition-colors hover:text-foreground focus-visible:text-foreground" aria-label={`Open case study for ${project.project_title}`}>
-                      [ View Case Study → ]
-                    </Link>
-                    {isPending ? (
-                      <span className="text-muted">Source: Restricted</span>
-                    ) : (
-                      <a href={normalizeExternalUrl(project.github_link)} target="_blank" rel="noreferrer" className="text-accent transition-colors hover:text-foreground focus-visible:text-foreground" aria-label={`Open GitHub repository for ${project.project_title}`}>
-                        [ View Source ↗ ]
-                      </a>
-                    )}
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-2 bg-surface/55 p-4 lg:col-span-3">
-                  <span className="ledger-label text-[10px] uppercase text-tertiary">Result // Verified</span>
-                  <p className="text-sm leading-relaxed text-foreground">{project.outcomes}</p>
-                </div>
-              </div>
-            </article>
-          );
-        })}
+        <div className={styles.secondaryGrid}>
+          {others.map((project) => {
+            const copy = projectCopy[project.slug];
+            return (
+              <article className={`${styles.project} ${styles.secondary}`} key={project.slug}>
+                <span className={styles.eyebrow}>{copy.eyebrow}</span>
+                <h3>{project.project_title}</h3>
+                <p className={styles.summary}>{project.summary}</p>
+                <p className={styles.tech}>{project.slug === "real-time-speech" ? "Lisan ud-Dawat / 18,325 clips / 135 hours" : project.tech_stack.join(" / ")}</p>
+                <div className={styles.previewWrap}><ProjectPreview slug={project.slug} /></div>
+                <Link className={styles.caseLink} href={`/projects/${project.slug}`} aria-label={`Read ${project.project_title} case study`}>View case study <span aria-hidden="true">↗</span></Link>
+              </article>
+            );
+          })}
+        </div>
       </div>
-    </SectionShell>
+    </section>
   );
 }
