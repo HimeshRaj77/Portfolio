@@ -1,64 +1,44 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 
-import { normalizeExternalUrl } from "@/lib/links";
+export function Navbar() {
+  const [open, setOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-import { ThemeToggle } from "./theme-toggle";
+  useEffect(() => {
+    if (!open) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
-type NavbarProps = {
-  items: readonly string[];
-  resumeLink: string;
-  githubLink: string;
-  linkedin: string;
-  sectionBasePath?: string;
-};
+  const links = [
+    ["Work", "/#projects"],
+    ["Experience", "/#experience"],
+    ["About", "/#about"],
+    ["Systems", "/#systems"],
+    ["Contact", "/#contact"],
+  ];
 
-const targetMap: Record<string, string> = {
-  Experience: "experience",
-  Projects: "projects",
-  Systems: "systems",
-  About: "about",
-  Contact: "contact",
-};
-
-export function Navbar({ items, resumeLink, githubLink, linkedin, sectionBasePath = "" }: NavbarProps) {
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-surface-border/70 bg-background/88 backdrop-blur-md" aria-label="Primary">
-      <nav className="mx-auto flex h-16 w-full max-w-7xl items-center gap-3 px-5 md:gap-5 md:px-8 lg:px-12">
-        <div className="flex shrink-0 items-center gap-3">
-          <Link href="/" className="section-title text-[11px] uppercase tracking-[0.14em] text-foreground transition-colors hover:text-accent">
-            Himesh Raj
-          </Link>
+    <header className="nav-wrap">
+      <nav className="floating-nav" aria-label="Primary navigation">
+        <Link className="nav-brand" href="/" onClick={() => setOpen(false)}><span className="brand-dot" />Himesh Raj</Link>
+        <button ref={menuButtonRef} className="nav-menu-button" type="button" aria-label={open ? "Close navigation menu" : "Open navigation menu"} aria-expanded={open} aria-controls="site-menu" onClick={() => setOpen((value) => !value)}>
+          <span className="nav-menu-label">Menu</span>
+          <span className="menu-icon" aria-hidden="true"><i /><i /></span>
+        </button>
+        <div id="site-menu" className={`nav-links${open ? " is-open" : ""}`}>
+          {links.map(([label, href]) => <Link key={label} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
+          <Link className="nav-talk" href="/#contact" onClick={() => setOpen(false)}>Let’s talk <span aria-hidden="true">↗</span></Link>
         </div>
-
-        <ul className="typo-meta flex min-w-0 flex-1 items-center justify-end gap-3 overflow-x-auto text-[10px] uppercase whitespace-nowrap text-muted md:gap-5 md:text-xs" aria-label="Section navigation">
-          {items.map((item) => (
-            <li key={item} className="shrink-0">
-              <a href={`${sectionBasePath}#${targetMap[item] ?? item.toLowerCase()}`} className="inline-flex h-16 items-center border-b border-transparent transition-colors hover:border-accent hover:text-accent focus-visible:border-accent focus-visible:text-accent focus-visible:outline-none">
-                {item}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <div className="hidden shrink-0 items-center gap-3 lg:flex">
-          <a href={resumeLink} download className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted transition-colors hover:text-accent focus-visible:text-accent" aria-label="Download resume">
-            Resume.pdf
-          </a>
-          <span className="text-surface-border" aria-hidden="true">
-            /
-          </span>
-          <a href={normalizeExternalUrl(githubLink)} target="_blank" rel="noreferrer" className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted transition-colors hover:text-accent focus-visible:text-accent" aria-label="Open GitHub profile">
-            GH
-          </a>
-          <a href={normalizeExternalUrl(linkedin)} target="_blank" rel="noreferrer" className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted transition-colors hover:text-accent focus-visible:text-accent" aria-label="Open LinkedIn profile">
-            LI
-          </a>
-        </div>
-
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent font-mono text-[10px] font-semibold text-background" aria-hidden="true">
-          HR
-        </span>
-        <ThemeToggle />
       </nav>
     </header>
   );

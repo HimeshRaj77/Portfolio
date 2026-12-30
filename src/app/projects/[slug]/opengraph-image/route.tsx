@@ -5,7 +5,7 @@ import { getProjectBySlug } from "@/data/portfolio";
 export const runtime = "edge";
 
 export async function GET(
-  request: Request,
+  _request: Request,
   { params }: { params: Promise<{ slug: string }> }
 ) {
   const { slug } = await params;
@@ -24,16 +24,16 @@ export async function GET(
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "linear-gradient(160deg, #050505 0%, #18140b 72%, #0f0d08 100%)",
-          color: "#f5e7c2",
+          background: "#11120f",
+          color: "#f3f0e7",
           padding: "56px",
         }}
       >
-        <p style={{ margin: 0, fontSize: 22, color: "#c5ab6d", letterSpacing: "0.06em" }}>PROJECT CASE STUDY</p>
+        <p style={{ margin: 0, fontSize: 22, color: "#d4ef58", letterSpacing: "0.12em" }}>HIMESH RAJ · AELYX INTERNSHIP</p>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-          <h1 style={{ margin: 0, fontSize: 64, fontWeight: 700, lineHeight: 1.06 }}>{project.project_title}</h1>
-          <p style={{ margin: 0, fontSize: 28, color: "#d4af37", maxWidth: "92%" }}>{project.problem_statement}</p>
+          <h1 style={{ margin: 0, fontSize: 68, fontWeight: 500, fontFamily: "Georgia", fontStyle: "italic", lineHeight: 1.02 }}>{project.project_title}</h1>
+          <p style={{ margin: 0, fontSize: 27, color: "#c6c6b9", maxWidth: "92%" }}>{project.summary}</p>
         </div>
 
         <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
@@ -41,11 +41,10 @@ export async function GET(
             <span
               key={tech}
               style={{
-                border: "1px solid #6f5a2b",
-                borderRadius: "8px",
+                border: "1px solid #42443a",
                 padding: "8px 12px",
                 fontSize: 18,
-                color: "#c5ab6d",
+                color: "#d4ef58",
               }}
             >
               {tech}
