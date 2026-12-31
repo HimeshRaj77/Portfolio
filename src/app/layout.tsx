@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 
-const hostGrotesk = localFont({ src: "./fonts/host-grotesk.woff2", weight: "300 500", variable: "--font-host-grotesk", display: "swap" });
+import { siteUrl } from "@/lib/site-url";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const hostGrotesk = localFont({ src: "./fonts/host-grotesk.woff2", weight: "300 500", variable: "--font-host-grotesk", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
