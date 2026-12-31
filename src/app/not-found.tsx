@@ -2,13 +2,16 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="mx-auto flex min-h-[60vh] w-full max-w-3xl flex-col items-start justify-center px-5 py-16 md:px-8">
-      <p className="section-title text-xs uppercase text-muted">404</p>
-      <h1 className="mt-3 text-3xl font-semibold text-foreground">Page not found</h1>
-      <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
+    <main className="flex min-h-screen w-full flex-col justify-end px-5 pb-16 pt-24 md:px-12">
+      <p className="text-base text-muted">404</p>
+      <h1 className="mt-3 text-5xl font-light tracking-tight text-foreground md:text-6xl">Page not found</h1>
+      <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
         The page you requested is unavailable. Return to the portfolio overview to continue browsing systems and project case studies.
       </p>
-      <Link href="/" className="mt-6 text-sm text-accent hover:underline focus-visible:underline">
+      <Link
+        href="/"
+        className="mt-8 inline-flex min-h-11 items-center text-lg text-accent underline underline-offset-4 hover:no-underline focus-visible:no-underline"
+      >
         Back to Home
       </Link>
     </main>

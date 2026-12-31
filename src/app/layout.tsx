@@ -1,5 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
+
+const hostGrotesk = localFont({ src: "./fonts/host-grotesk.woff2", weight: "300 500", variable: "--font-host-grotesk", display: "swap" });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
@@ -31,15 +34,15 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = { themeColor: "#0b1713", colorScheme: "dark" };
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={hostGrotesk.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(() => { try { const value = localStorage.getItem("portfolio-theme"); document.documentElement.dataset.theme = value === "light" ? "light" : "dark"; } catch (_) { document.documentElement.dataset.theme = "dark"; } })();`,
-          }}
-        />
+        {/* Before paint: skip the opening screen on later visits and on links to a section. */}
+        <script dangerouslySetInnerHTML={{ __html: `try{if(location.hash||sessionStorage.getItem("opened"))document.documentElement.dataset.opened=""}catch(_){}` }} />
+        <noscript><style>{`[data-cover]{display:none}`}</style></noscript>
       </head>
       <body>{children}</body>
     </html>
