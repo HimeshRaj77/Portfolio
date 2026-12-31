@@ -38,7 +38,12 @@ export const viewport: Viewport = { themeColor: "#0b1713", colorScheme: "dark" }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={hostGrotesk.variable} data-scroll-behavior="smooth">
+    <html lang="en" className={hostGrotesk.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        {/* Before paint: skip the opening screen on later visits and on links to a section. */}
+        <script dangerouslySetInnerHTML={{ __html: `try{if(location.hash||sessionStorage.getItem("opened"))document.documentElement.dataset.opened=""}catch(_){}` }} />
+        <noscript><style>{`[data-cover]{display:none}`}</style></noscript>
+      </head>
       <body>{children}</body>
     </html>
   );

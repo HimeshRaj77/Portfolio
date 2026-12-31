@@ -30,7 +30,14 @@ type Box = { el: HTMLElement; top: number; h: number };
 
 type Pose = { fig: Figure; t: number };
 
-export type Engine = { rescan(): void; stop(): void };
+export type Engine = {
+  rescan(): void;
+  stop(): void;
+  /** Resolves once the threads have drawn smoothly for a moment. */
+  steady(): Promise<void>;
+  /** Brings the first title in, with a ripple from the given point. */
+  begin(x?: number, y?: number): void;
+};
 
 const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ss = (a: number, b: number, x: number) => {
@@ -55,7 +62,7 @@ const FILM = {} as Record<Figure, [number, number]>;
   }
 }
 
-export function startEngine(stage: HTMLElement, canvas: HTMLCanvasElement, film: HTMLVideoElement): Engine {
+export function startEngine(stage: HTMLElement, canvas: HTMLCanvasElement, film: HTMLVideoElement, waiting = false): Engine {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const forceFilm = new URLSearchParams(location.search).has("film");
   const nav = document.querySelector<HTMLElement>("[data-nav]");
@@ -79,7 +86,9 @@ export function startEngine(stage: HTMLElement, canvas: HTMLCanvasElement, film:
   let vh = innerHeight, ys = scrollY, prevY = scrollY, last = performance.now();
   let kick = 0, time = 0, idle = 0, mx = 0, my = 0, tx = 0, ty = 0, seek = -1, dirty = true, snap = true, raf = 0;
   // A page change blends the figure you left into the one you arrive at, and brings the title in.
-  let shown: Pose | null = null, from: Pose | null = null, shift = 1, intro = 1, quiet = -1;
+  let shown: Pose | null = null, from: Pose | null = null, shift = 1, intro = waiting ? 0 : 1, quiet = -1, drawn = 0;
+  let settle = () => {};
+  const steady = new Promise<void>((resolve) => { settle = resolve; });
 
   const all = (selector: string, root: ParentNode = document) => [...root.querySelectorAll<HTMLElement>(selector)];
 
@@ -133,7 +142,7 @@ export function startEngine(stage: HTMLElement, canvas: HTMLCanvasElement, film:
     if (!still) {
       time += dt; idle += dt * (0.22 + kick * 1.1);
       mx += (tx - mx) * ease(dt, 5); my += (ty - my) * ease(dt, 5);
-      shift = Math.min(1, shift + dt / 1.3); intro = Math.min(1, intro + dt / 1.1);
+      shift = Math.min(1, shift + dt / 1.3); if (!waiting) intro = Math.min(1, intro + dt / 1.1);
     }
 
     let i = 0;
@@ -185,6 +194,7 @@ export function startEngine(stage: HTMLElement, canvas: HTMLCanvasElement, film:
       if (Math.abs(t - seek) > 0.02 && !film.seeking) film.currentTime = seek = t;
       stage.dataset.ready = "";
     }
+    if (stage.dataset.ready === "" && ++drawn === 40) settle();
     // Keep asking until the first film frame can be shown.
     dirty = !mem && film.readyState < 2 && !film.error;
     if (still) return;
@@ -264,7 +274,13 @@ export function startEngine(stage: HTMLElement, canvas: HTMLCanvasElement, film:
   raf = requestAnimationFrame(frame);
 
   return {
+    steady: () => (still ? Promise.resolve() : steady),
+    begin(x, y) {
+      waiting = false;
+      if (!still && x !== undefined && y !== undefined) mem?.strike(x, y, 0.42);
+    },
     rescan() {
+      waiting = false;
       from = shown;
       shift = from ? 0 : 1;
       intro = 0;
